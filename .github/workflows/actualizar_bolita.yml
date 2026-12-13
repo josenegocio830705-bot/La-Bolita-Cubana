@@ -1,0 +1,64 @@
+name: Actualizar tiros
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+
+      - name: Actualizar tiros.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          from datetime import datetime, timezone
+
+          ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          try:
+              with open("tiros.json", "r", encoding="utf-8") as f:
+                  datos = json.load(f)
+          except Exception:
+              datos = {}
+
+          if not isinstance(datos, dict):
+              datos = {}
+
+          datos["fecha"] = hoy
+          datos["ultima_actualizacion"] = ahora
+
+          if not isinstance(datos.get("sorteos"), dict):
+              datos["sorteos"] = {}
+
+          if not isinstance(datos.get("historial_tiros"), list):
+              datos["historial_tiros"] = []
+
+          datos["historial_tiros"].append({
+              "fecha": hoy,
+              "actualizado": ahora,
+              "sorteos": datos["sorteos"]
+          })
+
+          with open("tiros.json", "w", encoding="utf-8") as f:
+              json.dump(datos, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          EOF
+
+      - name: Subir tiros.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiros.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualizar tiros.json"
+            git push
+          else
+            echo "Sin cambios"
+          fi
