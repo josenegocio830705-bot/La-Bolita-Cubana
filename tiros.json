@@ -1,12 +1,30 @@
 {
   "fecha": "2026-12-13",
   "ultima_actualizacion": "2026-12-13 21:19 UTC",
-  "sorteos": {},
+  "sorteos": {
+    "florida-dia": { "centena": "019", "fijo": "40", "corrido1": "95", "corrido2": "12" },
+    "florida-noche": { "centena": "308", "fijo": "08", "corrido1": "24", "corrido2": "51" },
+    "georgia-manana": { "centena": "090", "fijo": "90", "corrido1": "34", "corrido2": "15" },
+    "georgia-tarde": { "centena": "527", "fijo": "27", "corrido1": "08", "corrido2": "73" },
+    "georgia-noche": { "centena": "416", "fijo": "16", "corrido1": "29", "corrido2": "84" },
+    "ny-manana": { "centena": "702", "fijo": "02", "corrido1": "21", "corrido2": "45" },
+    "ny-tarde": { "centena": "165", "fijo": "65", "corrido1": "14", "corrido2": "91" },
+    "ny-noche": { "centena": "639", "fijo": "39", "corrido1": "07", "corrido2": "54" }
+  },
   "historial_tiros": [
     {
       "fecha": "2026-12-13",
       "actualizado": "2026-12-13 21:19 UTC",
-      "sorteos": {}
+      "sorteos": {
+        "florida-dia": { "centena": "019", "fijo": "40", "corrido1": "95", "corrido2": "12" },
+        "florida-noche": { "centena": "308", "fijo": "08", "corrido1": "24", "corrido2": "51" },
+        "georgia-manana": { "centena": "090", "fijo": "90", "corrido1": "34", "corrido2": "15" },
+        "georgia-tarde": { "centena": "527", "fijo": "27", "corrido1": "08", "corrido2": "73" },
+        "georgia-noche": { "centena": "416", "fijo": "16", "corrido1": "29", "corrido2": "84" },
+        "ny-manana": { "centena": "702", "fijo": "02", "corrido1": "21", "corrido2": "45" },
+        "ny-tarde": { "centena": "165", "fijo": "65", "corrido1": "14", "corrido2": "91" },
+        "ny-noche": { "centena": "639", "fijo": "39", "corrido1": "07", "corrido2": "54" }
+      }
     }
   ]
 }
